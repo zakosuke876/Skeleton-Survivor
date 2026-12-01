@@ -93,6 +93,7 @@ public:
 	int GetAttackPower() const { return attackPower; }
 	int GetScoreValue()  const { return score; }
 	int GetHp() const { return hp; }
+	bool CanBeHit() const;
 
 	virtual bool TakeDamage(int value, const SoundManager& soundManager);
 	virtual EnemyType GetEnemyType() const = 0;

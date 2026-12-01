@@ -226,6 +226,16 @@ void Enemy::UpdateAnim() {
 	}
 }
 
+// 被弾できる状態かどうか返す
+bool Enemy::CanBeHit() const {
+
+	if (hp <= 0) return false;              // 死亡
+	if (isInvincible) return false;         // 無敵状態
+	if (state == ENEMY_SPAWN) return false; // スポーン中
+
+	return true; // ヒットできる状態
+}
+
 // ダメージを与え、死亡した場合はtrueを返す
 bool Enemy::TakeDamage(int value, const SoundManager& soundManager) {
 	
