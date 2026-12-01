@@ -238,6 +238,16 @@ void Player::Update(float deltaTime, const Ground& ground) {
 	sword.Update(modelHandle);
 }
 
+// 被弾できる状態かどうか返す
+bool Player::CanBeHit() const {
+
+	if (hp <= 0) return false;                     // 死亡
+	if (isInvincible) return false;                // 無敵状態
+	if (state == PlayerState::Spawn) return false; // スポーン中
+
+	return true; // ヒットできる状態
+}
+
 void Player::TakeDamage(int value, const SoundManager& soundManager) {
 
 	// 攻撃判定を無効

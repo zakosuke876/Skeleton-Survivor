@@ -110,6 +110,8 @@ public:
 
 	int GetHandFrame() const { return handFrameIndex; }
 
+	bool CanBeHit() const;
+
 private:
 
 	// Gameが所有する本体を参照で借用
